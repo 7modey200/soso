@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رسالة حب</title>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* جميع الأنماط تبقى كما هي */
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: flex-start;
+            padding-top: 5vh;
+            justify-content: center;
+            background: linear-gradient(to bottom right, #fdf2f8, #fce7f3, #faf5ff);
+            overflow-x: hidden;
+        }
+        
+        /* بقية الأنماط تبقى كما هي */
+        .heart-float {
+            position: absolute;
+            pointer-events: none;
+            animation: float 8s infinite ease-in-out;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(var(--end-x));
+                opacity: 0;
+            }
+        }
+        
+        .envelope-closed {
+            animation: pulse 2s infinite ease-in-out;
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.02);
+            }
+        }
+        
+        .heart-beat {
+            animation: beat 2s infinite ease-in-out;
+        }
+        
+        @keyframes beat {
+            0%, 100% {
+                transform: rotate(0);
+            }
+            25% {
+                transform: rotate(-10deg);
+            }
+            75% {
+                transform: rotate(10deg);
+            }
+        }
+        
+        .bg-gradient-animate {
+            animation: gradient 8s infinite ease-in-out;
+        }
+        
+        @keyframes gradient {
+            0%, 100% {
+                opacity: 0.3;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.5;
+                transform: scale(1.2);
+            }
+        }
+        
+        .bg-gradient-animate-2 {
+            animation: gradient2 10s infinite ease-in-out;
+        }
+        
+        @keyframes gradient2 {
+            0%, 100% {
+                opacity: 0.2;
+                transform: scale(1.2);
+            }
+            50% {
+                opacity: 0.4;
+                transform: scale(1);
+            }
+        }
+        
+        .card-open {
+            animation: openCard 0.6s ease-out forwards;
+        }
+        
+        @keyframes openCard {
+            0% {
+                opacity: 0;
+                transform: rotateY(-90deg);
+            }
+            100% {
+                opacity: 1;
+                transform: rotateY(0);
+            }
+        }
+        
+        .card-close {
+            animation: closeCard 0.4s ease-out forwards;
+        }
+        
+        @keyframes closeCard {
+            0% {
+                opacity: 1;
+                transform: rotateY(0);
+            }
+            100% {
+                opacity: 0;
+                transform: rotateY(90deg);
+            }
+        }
+        
+        .fade-in-up {
+            animation: fadeUp 0.5s ease-out 0.2s forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in-down {
+            animation: fadeDown 0.5s ease-out 0.2s forwards;
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+        
+        @keyframes fadeDown {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .heart-pop {
+            animation: pop 0.5s ease-out forwards;
+            transform: scale(0);
+        }
+        
+        @keyframes pop {
+            to {
+                transform: scale(1);
+                opacity: 1;
+                animation-timing-function: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            }
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 500px;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .card {
+            width: 100%;
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            padding: 24px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(251, 207, 232, 0.5);
+        }
+        
+        .closed-card {
+            background: linear-gradient(to bottom right, #fbcfe8, #f9a8d4);
+        }
+        
+        .open-card {
+            background: linear-gradient(to bottom right, #ffffff, #fdf2f8, #fce7f3);
+        }
+        
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 128px;
+            background: linear-gradient(to bottom, rgba(251, 207, 232, 0.3), transparent);
+            border-top-left-radius: 24px;
+            border-top-right-radius: 24px;
+        }
+        
+        .heart-container {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(to bottom right, #fb7185, #ec4899);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            margin: 0 auto;
+        }
+        
+        .title {
+            font-size: 28px;
+            font-weight: bold;
+            color: #881337;
+            text-align: center;
+            margin: 16px 0;
+        }
+        
+        .subtitle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 18px;
+            color: #be185d;
+            margin-bottom: 16px;
+        }
+        
+        .open-indicator {
+            padding: 12px 24px;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border-radius: 9999px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(251, 207, 232, 0.5);
+            margin-top: 16px;
+        }
+        
+        .open-indicator p {
+            color: #9d174d;
+            font-weight: 500;
+        }
+        
+        .header-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: #be185d;
+            background: rgba(251, 207, 232, 0.8);
+            padding: 8px 16px;
+            border-radius: 9999px;
+            margin-bottom: 24px;
+        }
+        
+        .message {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        
+        .message p {
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+        
+        .message-main {
+            font-size: 24px;
+            color: #881337;
+            font-weight: 600;
+        }
+        
+        .message-secondary {
+            font-size: 20px;
+            color: #9d174d;
+        }
+        
+        .message-bold {
+            font-size: 24px;
+            color: #881337;
+            font-weight: bold;
+            margin-top: 16px;
+        }
+        
+        .hearts-row {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin: 24px 0;
+        }
+        
+        .close-btn {
+            padding: 12px 24px;
+            background: linear-gradient(to right, #f43f5e, #ec4899);
+            color: white;
+            border: none;
+            border-radius: 9999px;
+            font-weight: 500;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 16px;
+        }
+        
+        .close-btn:hover {
+            background: linear-gradient(to right, #e11d48, #db2777);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            transform: scale(1.05);
+        }
+        
+        .decorative-corner {
+            position: absolute;
+            width: 128px;
+            height: 128px;
+        }
+        
+        .corner-top-right {
+            top: 0;
+            right: 0;
+            background: linear-gradient(to bottom left, rgba(251, 207, 232, 0.3), transparent);
+            border-bottom-left-radius: 100%;
+        }
+        
+        .corner-bottom-left {
+            bottom: 0;
+            left: 0;
+            background: linear-gradient(to top right, rgba(249, 168, 212, 0.3), transparent);
+            border-top-right-radius: 100%;
+        }
+        
+        .background-element {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(64px);
+            z-index: 1;
+        }
+        
+        .bg-element-1 {
+            top: 80px;
+            right: 80px;
+            width: 384px;
+            height: 384px;
+            background: linear-gradient(to bottom right, rgba(251, 207, 232, 0.4), rgba(216, 180, 254, 0.4));
+            animation: gradient 8s infinite ease-in-out;
+        }
+        
+        .bg-element-2 {
+            bottom: 80px;
+            left: 80px;
+            width: 384px;
+            height: 384px;
+            background: linear-gradient(to bottom right, rgba(254, 205, 211, 0.4), rgba(251, 207, 232, 0.4));
+            animation: gradient2 10s infinite ease-in-out;
+        }
+        
+        @media (max-width: 640px) {
+            body {
+                padding-top: 2vh;
+            }
+            
+            .container {
+                padding: 16px;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+            
+            .title {
+                font-size: 24px;
+            }
+            
+            .subtitle {
+                font-size: 16px;
+            }
+            
+            .message-main {
+                font-size: 20px;
+            }
+            
+            .message-secondary {
+                font-size: 18px;
+            }
+            
+            .message-bold {
+                font-size: 20px;
+            }
+            
+            .heart-container {
+                width: 70px;
+                height: 70px;
+            }
+            
+            .bg-element-1, .bg-element-2 {
+                width: 250px;
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background decorative elements -->
+    <div class="background-element bg-element-1"></div>
+    <div class="background-element bg-element-2"></div>
+
+    <!-- Floating hearts -->
+    <div id="floating-hearts"></div>
+
+    <!-- Main Card Container -->
+    <div class="container">
+        <!-- Closed Card -->
+        <div id="closed-card">
+            <button id="open-btn" class="w-full relative envelope-closed">
+                <div class="card closed-card">
+                    <div class="envelope-flap"></div>
+                    
+                    <div class="flex flex-col items-center gap-6 py-8">
+                        <div class="heart-beat">
+                            <div class="heart-container">
+                                <i data-lucide="heart" class="w-10 h-10 text-white fill-white"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center space-y-3">
+                            <h2 class="title">رسالة خاصة</h2>
+                            <div class="subtitle">
+                                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                                <p>من نوني إلى سوسو</p>
+                                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                            </div>
+                        </div>
+
+                        <div class="envelope-closed">
+                            <div class="open-indicator">
+                                <p>اضغط لفتح الرسالة 💌</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </button>
+        </div>
+
+        <!-- Open Card -->
+        <div id="open-card" class="hidden">
+            <div class="card open-card card-open">
+                <div class="decorative-corner corner-top-right"></div>
+                <div class="decorative-corner corner-bottom-left"></div>
+                
+                <div class="relative z-10 space-y-6 py-4">
+                    <!-- Header -->
+                    <div class="text-center fade-in-down">
+                        <div class="header-badge">
+                            <i data-lucide="sparkles" class="w-4 h-4"></i>
+                            <span>من: نوني</span>
+                            <i data-lucide="heart" class="w-3 h-3 fill-rose-600"></i>
+                            <span>إلى: سوسو</span>
+                            <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+
+                    <!-- Message -->
+                    <div class="message fade-in-up">
+                        <p class="message-main">أحلى من يكبر أحبك يا افضل صديقه</p>
+                        
+                        <p class="message-secondary">الله لا يحرمني من وجودك في الدنيا</p>
+                        
+                        <div class="pt-4">
+                            <p class="message-bold">هاذي هديه عشانك 🤍🤍</p>
+                        </div>
+
+                        <!-- Hearts decoration -->
+                        <div class="hearts-row" id="hearts-container">
+                            <!-- Hearts will be added by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Close button -->
+                    <div class="text-center fade-in-up" style="animation-delay: 0.8s">
+                        <button id="close-btn" class="close-btn">إغلاق الرسالة</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+        
+        // State management
+        let isOpen = false;
+        
+        // DOM elements
+        const closedCard = document.getElementById('closed-card');
+        const openCard = document.getElementById('open-card');
+        const openBtn = document.getElementById('open-btn');
+        const closeBtn = document.getElementById('close-btn');
+        const floatingHearts = document.getElementById('floating-hearts');
+        const heartsContainer = document.getElementById('hearts-container');
+        
+        // Create floating hearts
+        function createFloatingHearts() {
+            for (let i = 0; i < 6; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart-float';
+                heart.style.setProperty('--end-x', `${Math.random() * 200 - 100}px`);
+                heart.style.animationDelay = `${i * 2}s`;
+                heart.style.animationDuration = `${8 + Math.random() * 4}s`;
+                heart.innerHTML = '<i data-lucide="heart" class="w-6 h-6 text-rose-300 fill-rose-300"></i>';
+                floatingHearts.appendChild(heart);
+            }
+            // Re-initialize icons for new hearts
+            lucide.createIcons();
+        }
+        
+        // Create hearts in the message
+        function createMessageHearts() {
+            for (let i = 0; i < 5; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart-pop';
+                heart.style.animationDelay = `${0.6 + i * 0.1}s`;
+                
+                const icon = document.createElement('i');
+                icon.setAttribute('data-lucide', 'heart');
+                
+                if (i === 2) {
+                    icon.className = 'w-8 h-8 text-rose-500 fill-rose-500';
+                } else {
+                    icon.className = 'w-6 h-6 text-rose-400 fill-rose-400';
+                }
+                
+                heart.appendChild(icon);
+                heartsContainer.appendChild(heart);
+            }
+            // Re-initialize icons for new hearts
+            lucide.createIcons();
+        }
+        
+        // Open card function
+        function openCardHandler() {
+            isOpen = true;
+            closedCard.style.display = 'none';
+            openCard.classList.remove('hidden');
+            openCard.classList.add('card-open');
+            openCard.classList.remove('card-close');
+            
+            // Create message hearts
+            createMessageHearts();
+        }
+        
+        // Close card function
+        function closeCardHandler() {
+            isOpen = false;
+            openCard.classList.remove('card-open');
+            openCard.classList.add('card-close');
+            
+            setTimeout(() => {
+                openCard.classList.add('hidden');
+                closedCard.style.display = 'block';
+                
+                // Clear message hearts
+                heartsContainer.innerHTML = '';
+            }, 400);
+        }
+        
+        // Event listeners
+        openBtn.addEventListener('click', openCardHandler);
+        closeBtn.addEventListener('click', closeCardHandler);
+        
+        // Initialize
+        createFloatingHearts();
+    </script>
+</body>
+</html>
